@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="7개 거래소 차익거래 모니터 모바일 대시보드">
+<title>차익거래 모니터</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#18263b;--line:#26364d;--text:#edf3fb;--muted:#9aabc1;--green:#36d399;--yellow:#f6c65b;--red:#ff7b85;--blue:#82b7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c 0,#0b1220 260px);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}
+main{width:min(760px,100%);margin:0 auto;padding:22px 16px 44px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+h1{font-size:23px;line-height:1.25;margin:0 0 6px;font-weight:800;letter-spacing:-.6px}.sub{color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:11px;white-space:nowrap}
+.status{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}
+.status-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.status h2{font-size:16px;margin:0}.state{font-size:12px;font-weight:800;color:var(--yellow)}
+.status p{color:var(--muted);font-size:13px;line-height:1.55;margin:9px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:94px}
+.metric .label{font-size:12px;color:var(--muted);margin-bottom:8px}.metric .value{font-size:25px;font-weight:800;letter-spacing:-.5px}.metric .hint{font-size:11px;color:var(--muted);margin-top:4px}
+section{margin-top:22px}h3{font-size:15px;margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:9px 0}
+.empty{color:var(--muted);font-size:13px;line-height:1.6}
+.op{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.coin{font-weight:800;font-size:16px}.route{font-size:12px;color:var(--muted);margin-top:5px}.spread{font-weight:800;color:var(--green);font-size:17px;text-align:right}.pnl{font-size:11px;color:var(--muted);text-align:right;margin-top:3px}
+.venues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.venue{background:var(--panel2);border-radius:12px;padding:11px}.venue strong{font-size:12px;display:block}.venue span{font-size:11px;color:var(--muted)}
+.meta{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.meta:last-child{border:0}.meta span:first-child{color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:14px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 14px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}.btn.primary{background:#24436a;border-color:#315b8b}
+.notice{font-size:11px;color:var(--muted);line-height:1.65;margin-top:18px}.error{color:var(--red)}
+@media(min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.venues{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body><main>
+<header><div><h1>차익거래 모니터</h1><div class="sub">7개 거래소 · 공개 시세 감시 · 읽기 전용</div></div><div class="pill" id="refreshState">불러오는 중</div></header>
+<div class="status"><div class="status-top"><h2>현재 감시 상태</h2><div class="state" id="headline">데이터 확인 중</div></div><p id="summary">최신 스캔 결과를 불러오고 있습니다.</p></div>
+<div class="grid">
+<div class="metric"><div class="label">검증된 수익 기회</div><div class="value" id="tradeable">-</div><div class="hint">자산 동일성 + 호가 검증</div></div>
+<div class="metric"><div class="label">반복 포착 신호</div><div class="value" id="persistent">-</div><div class="hint">최근 5회 중 기준 충족</div></div>
+<div class="metric"><div class="label">전체 가격 비교</div><div class="value" id="comparisons">-</div><div class="hint">공통 마켓 비교 건수</div></div>
+<div class="metric"><div class="label">호가 검증 완료</div><div class="value" id="verified">-</div><div class="hint">이번 회차 확인 수</div></div>
+</div>
+<section><h3>지금 확인된 기회</h3><div id="opportunities" class="card empty">데이터를 불러오는 중입니다.</div></section>
+<section><h3>거래소 시세 조회</h3><div id="venues" class="venues"></div></section>
+<section><h3>마지막 업데이트</h3><div class="card">
+<div class="meta"><span>스캔 시각</span><strong id="scanTime">-</strong></div>
+<div class="meta"><span>수수료 가정</span><strong id="fee">-</strong></div>
+<div class="meta"><span>검증한 후보</span><strong id="candidate">-</strong></div>
+<div class="meta"><span>실제 거래 가능 판정</span><strong id="eligible">-</strong></div>
+</div></section>
+<div class="actions"><button class="btn primary" id="refreshBtn">지금 새로고침</button></div>
+<p class="notice">주의: 이 화면은 공개 API로 수집한 시세를 보여주는 읽기 전용 모니터입니다. 거래소 계정 잔고, 실제 입출금 가능 여부, 계정별 수수료 및 체결 가능성을 확인하지 않습니다. 표시되는 추정 차익은 확정 수익이 아니며, 자동 주문·출금은 수행하지 않습니다. 데이터는 약 1분마다 새로 확인합니다.</p>
+</main>
+<script>
+const base="data/";
+const fmt=(v,d=0)=>Number(v||0).toLocaleString("ko-KR",{maximumFractionDigits:d});
+const names=["Binance","Gate.io","OKX","KuCoin","Bithumb","Upbit","Coinone"];
+async function get(file){const r=await fetch(base+file+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(file+" 불러오기 실패 ("+r.status+")");return r.json()}
+function set(id,value){document.getElementById(id).textContent=value}
+function render(depth,cross,persistent){
+ const verified=(depth.results||[]).filter(x=>x.identityVerified&&x.bestVwapDirection&&Number(x.bestVwapDirection.estimatedNetSpreadPctBeforeTransferCosts)>0).sort((a,b)=>Number(b.bestVwapDirection.estimatedPnlBeforeTransferCostsUsd)-Number(a.bestVwapDirection.estimatedPnlBeforeTransferCostsUsd));
+ const tradeable=Number(depth.tradeEligibleCandidateCount||0), pC=Number(persistent.persistentCexSignalCount||0),pD=Number(persistent.persistentDexSignalCount||0);
+ set("tradeable",fmt(tradeable));set("persistent",fmt(pC+pD));set("comparisons",fmt(cross.comparisonCount));set("verified",fmt(depth.verifiedCount));
+ set("headline",tradeable>0?"거래 가능 후보 확인":"관찰 중 · 거래 기회 없음");
+ set("summary",tradeable>0?"거래 가능 판정을 받은 후보가 있습니다. 상세 조건과 잔고·입출금은 별도 확인이 필요합니다.":"현재 실제 거래 가능 판정을 받은 후보는 없습니다. 가격 차이가 보여도 검증 전에는 매매하지 마세요.");
+ const op=document.getElementById("opportunities");
+ if(!verified.length){op.className="card empty";op.textContent="이번 호가 검증에서 자산 동일성까지 확인되고 수수료 반영 후 양수인 후보가 없습니다. 새로운 기회가 포착되면 이곳에 자동으로 표시됩니다."}
+ else{op.className="";op.innerHTML=verified.slice(0,8).map(x=>{const d=x.bestVwapDirection;return '<div class="card"><div class="op"><div><div class="coin">'+x.symbol+'</div><div class="route">매수 '+d.buyVenue+' → 매도 '+d.sellVenue+'</div></div><div><div class="spread">+'+fmt(d.estimatedNetSpreadPctBeforeTransferCosts,3)+'%</div><div class="pnl">추정 손익 $'+fmt(d.estimatedPnlBeforeTransferCostsUsd,2)+'</div></div></div></div>'}).join("")}
+ const vc=cross.marketCountByVenue||{};document.getElementById("venues").innerHTML=names.map(n=>'<div class="venue"><strong>'+n+'</strong><span>'+(vc[n]!==undefined?fmt(vc[n])+"개 마켓":"조회 정보 없음")+'</span></div>').join("");
+ const date=new Date(depth.observedAtUtc);set("scanTime",isNaN(date)?"정보 없음":date.toLocaleString("ko-KR",{timeZone:"Asia/Seoul"}));
+ set("fee",fmt(depth.assumedTakerFeePctPerSide,2)+"% / 편도 가정");set("candidate",fmt(depth.candidateCount)+"개 중 "+fmt(depth.verifiedCount)+"개 확인");set("eligible",fmt(tradeable)+"개");
+ const age=Date.now()-date.getTime();const stale=!isFinite(age)||age>12*60*1000;
+ set("refreshState",stale?"업데이트 지연 가능":"데이터 최신 확인");document.getElementById("refreshState").className="pill"+(stale?" error":"");
+}
+async function refresh(){set("refreshState","새로고침 중");try{const [d,c,p]=await Promise.all([get("cex_depth_verification.json"),get("cex_cross_scan.json"),get("persistent_opportunities.json")]);render(d,c,p)}catch(e){set("headline","데이터 연결 확인 필요");set("summary",e.message);set("refreshState","불러오기 실패");document.getElementById("opportunities").textContent="잠시 후 다시 새로고침해 주세요."}}
+document.getElementById("refreshBtn").addEventListener("click",refresh);refresh();setInterval(refresh,60000);
+</script></body></html>
