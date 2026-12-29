@@ -1,20 +1,19 @@
 {
-  "observedAtUtc": null,
-  "mode": "NOT_YET_CHECKED",
+  "observedAtUtc": "2026-12-29T06:27:01.647000+00:00",
+  "mode": "MANUAL_BALANCE_CONFIG_ONLY_NO_ACCOUNT_CONNECTION",
   "balanceEntriesConfigured": 0,
-  "candidateCount": 0,
+  "candidateCount": 20,
   "inventoryReadyCandidateCount": 0,
   "counts": {
     "SUFFICIENT_BOTH_SIDES": 0,
     "INSUFFICIENT": 0,
-    "UNKNOWN": 0,
+    "UNKNOWN": 20,
     "STALE": 0,
     "BLOCKED_IDENTITY": 0
   },
   "executionReadyCandidateCount": 0,
   "limitations": [
-    "No exchange account connection.",
-    "No manual balances have been entered yet.",
+    "Manual balance entries only; no account connection.",
     "Inventory readiness is not execution authorization."
   ]
 }
