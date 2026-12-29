@@ -1,0 +1,28 @@
+{
+  "observedAtUtc": "2026-12-29T02:07:28.573994+00:00",
+  "checkedThisRun": 30,
+  "totalVerifiedAssetsToCheck": 577,
+  "storedRecordCount": 586,
+  "errorCount": 0,
+  "venues": {
+    "Gate.io": {
+      "depositEnabled": 561,
+      "depositDisabled": 24,
+      "withdrawEnabled": 565,
+      "withdrawDisabled": 20,
+      "contractMatches": 585
+    },
+    "KuCoin": {
+      "depositEnabled": 561,
+      "depositDisabled": 25,
+      "withdrawEnabled": 557,
+      "withdrawDisabled": 29,
+      "contractMatches": 586
+    }
+  },
+  "limitations": [
+    "Only public Gate.io and KuCoin network metadata is summarized.",
+    "This is a rotating sample, not a complete per-run check.",
+    "Public status does not confirm account-specific deposit or withdrawal availability."
+  ]
+}
