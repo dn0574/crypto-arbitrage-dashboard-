@@ -1,0 +1,20 @@
+{
+  "observedAtUtc": null,
+  "mode": "NOT_YET_CHECKED",
+  "balanceEntriesConfigured": 0,
+  "candidateCount": 0,
+  "inventoryReadyCandidateCount": 0,
+  "counts": {
+    "SUFFICIENT_BOTH_SIDES": 0,
+    "INSUFFICIENT": 0,
+    "UNKNOWN": 0,
+    "STALE": 0,
+    "BLOCKED_IDENTITY": 0
+  },
+  "executionReadyCandidateCount": 0,
+  "limitations": [
+    "No exchange account connection.",
+    "No manual balances have been entered yet.",
+    "Inventory readiness is not execution authorization."
+  ]
+}
