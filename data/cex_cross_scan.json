@@ -1,14 +1,16 @@
 {
-  "observedAtUtc": "2026-12-29T05:01:42.412717+00:00",
-  "comparisonCount": 1277,
+  "observedAtUtc": "2026-12-29T06:24:21.311471+00:00",
+  "comparisonCount": 975,
   "marketCountByVenue": {
     "Binance": 796,
     "Gate.io": 2009,
     "OKX": 815,
     "KuCoin": 874,
-    "Bithumb": 491,
-    "Upbit": 308,
+    "Bithumb": 0,
+    "Upbit": 309,
     "Coinone": 333
   },
-  "venueErrors": {}
+  "venueErrors": {
+    "Bithumb": "조회 실패"
+  }
 }
