@@ -1,13 +1,13 @@
 {
-  "observedAtUtc": "2026-12-30T13:36:21.675311+00:00",
+  "observedAtUtc": "2026-12-30T14:22:27.586655+00:00",
   "checkedThisRun": 30,
   "totalVerifiedAssetsToCheck": 577,
   "storedRecordCount": 586,
   "errorCount": 0,
   "venues": {
     "Gate.io": {
-      "depositEnabled": 561,
-      "depositDisabled": 24,
+      "depositEnabled": 563,
+      "depositDisabled": 22,
       "withdrawEnabled": 564,
       "withdrawDisabled": 21,
       "contractMatches": 585
