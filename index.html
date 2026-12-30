@@ -49,6 +49,13 @@ section{margin-top:22px}h3{font-size:15px;margin:0 0 10px}
 </div></section>
 <section><h3>사전 배치 잔고 점검</h3><div class="card"><div class="meta"><span>잔고 입력 항목</span><strong id="inventoryEntries">-</strong></div><div class="meta"><span>양쪽 잔고 조건 충족</span><strong id="inventoryReady">-</strong></div><div class="meta"><span>잔고 미확인 / 부족 / 오래된 입력</span><strong id="inventoryUnknown">-</strong></div><p class="empty" id="inventoryNote">현재 수동 잔고 설정만 점검하며, 계정에 연결하지 않습니다.</p></div></section>
 <section><h3>입출금 네트워크 공개 상태</h3><div class="card"><div class="meta"><span>최근 표본 점검</span><strong id="transferChecked">-</strong></div><div class="meta"><span>누적 저장 기록</span><strong id="transferStored">-</strong></div><div class="meta"><span>Gate.io 입금/출금 가능 기록</span><strong id="gateTransfer">-</strong></div><div class="meta"><span>KuCoin 입금/출금 가능 기록</span><strong id="kucoinTransfer">-</strong></div><p class="empty" id="transferNote">공개 네트워크 상태를 불러오는 중입니다.</p></div></section>
+<section><h3>재고 재배치·전송비 검증</h3><div class="card">
+<div class="meta"><span>공개 네트워크 조건 확인</span><strong id="routeReady">-</strong></div>
+<div class="meta"><span>전송비 미확인</span><strong id="routeUnknown">-</strong></div>
+<div class="meta"><span>전송비 반영 후 양수</span><strong id="routePositive">-</strong></div>
+<div id="routeRows" class="empty">재배치 경로 데이터를 불러오는 중입니다.</div>
+<p class="empty" id="routeNote">전송비·네트워크 정보를 확인 중입니다.</p>
+</div></section>
 <div class="actions"><button class="btn primary" id="refreshBtn">지금 새로고침</button></div>
 <p class="notice">주의: 이 화면은 공개 API로 수집한 시세를 보여주는 읽기 전용 모니터입니다. 거래소 계정 잔고, 실제 입출금 가능 여부, 계정별 수수료 및 체결 가능성을 확인하지 않습니다. 표시되는 추정 차익은 확정 수익이 아니며, 자동 주문·출금은 수행하지 않습니다. 화면은 약 1분마다 저장된 스냅샷을 다시 읽습니다. 원본 시세 스캔 데이터는 모니터 수집 및 대시보드 동기화가 성공한 시점에만 갱신됩니다. 화면 새로고침만으로 새로운 거래소 시세가 수집되는 것은 아닙니다.</p>
 </main>
@@ -58,7 +65,7 @@ const fmt=(v,d=0)=>Number(v||0).toLocaleString("ko-KR",{maximumFractionDigits:d}
 const names=["Binance","Gate.io","OKX","KuCoin","Bithumb","Upbit","Coinone"];
 async function get(file){const r=await fetch(base+file+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(file+" 불러오기 실패 ("+r.status+")");return r.json()}
 function set(id,value){document.getElementById(id).textContent=value}
-function render(depth,cross,persistent,transfer,inventory){
+function render(depth,cross,persistent,transfer,inventory,routes){
  const verified=(depth.results||[]).filter(x=>x.identityVerified&&x.bestVwapDirection&&Number(x.bestVwapDirection.estimatedNetSpreadPctBeforeTransferCosts)>0).sort((a,b)=>Number(b.bestVwapDirection.estimatedPnlBeforeTransferCostsUsd)-Number(a.bestVwapDirection.estimatedPnlBeforeTransferCostsUsd));
  const tradeable=Number(depth.tradeEligibleCandidateCount||0), pC=Number(persistent.persistentCexSignalCount||0),pD=Number(persistent.persistentDexSignalCount||0);
  set("tradeable",fmt(tradeable));set("persistent",fmt(pC+pD));set("comparisons",fmt(cross.comparisonCount));set("verified",fmt(depth.verifiedCount));
@@ -73,10 +80,16 @@ function render(depth,cross,persistent,transfer,inventory){
  const checked=Number(transfer.checkedThisRun||0),total=Number(transfer.totalVerifiedAssetsToCheck||0);set("transferChecked",checked+"개 / "+total+"개 대상 순환 점검");set("transferStored",fmt(transfer.storedRecordCount)+"개 기록 · 오류 "+fmt(transfer.errorCount)+"개");
  const tv=transfer.venues||{};for(const [venue,id] of [["Gate.io","gateTransfer"],["KuCoin","kucoinTransfer"]]){const s=tv[venue]||{};set(id,"입금 "+fmt(s.depositEnabled)+" / 출금 "+fmt(s.withdrawEnabled)+" (중단 "+fmt(s.depositDisabled+s.withdrawDisabled)+")")}
  set("transferNote","공개 API 표본 정보이며 매 회차 전체 자산을 확인하지 않습니다. 계정별 입출금 가능 여부나 실제 송금 가능성을 보장하지 않으며, 현재 거래 가능 판정에는 사용하지 않습니다.");
+ const rc=routes.counts||{};set("routeReady",fmt(rc.READY_PUBLIC_NETWORK)+"/"+fmt(routes.candidateCount)+"개 후보");set("routeUnknown",fmt(rc.UNKNOWN_FEE)+"개");set("routePositive",fmt((routes.results||[]).filter(x=>x.netPnlStatus==="POSITIVE_AFTER_KNOWN_TRANSFER_FEE").length)+"개");
+ const routeBox=document.getElementById("routeRows");routeBox.replaceChildren();
+ const routeRows=(routes.results||[]).slice(0,6);
+ if(!routeRows.length){routeBox.textContent="재배치 후보가 없습니다."}else{routeRows.forEach(x=>{const row=document.createElement("div");row.className="meta";const left=document.createElement("span");left.textContent=x.symbol+" · "+(x.buyVenue||"?")+" → "+(x.sellVenue||"?");const right=document.createElement("strong");right.textContent=x.netPnlAfterKnownTransferFeeUsd===null||x.netPnlAfterKnownTransferFeeUsd===undefined?"손익 미확인":"$"+fmt(x.netPnlAfterKnownTransferFeeUsd,2);row.append(left,right);routeBox.append(row)})}
+ const coverage=routes.venueCoverage||{};const notIntegrated=Object.entries(coverage).filter(([,v])=>v.status==="NOT_INTEGRATED").map(([k])=>k);
+ set("routeNote","전송비 반영은 공개 출금비만 차감한 참고치입니다. 현재 공개 네트워크 조회는 Gate.io·KuCoin만 지원하며, 미연동 거래소: "+(notIntegrated.join(", ")||"없음")+"; 잔고·가스비·계정별 제한은 확인하지 않습니다.");
  const ic=inventory.counts||{};set("inventoryEntries",fmt(inventory.balanceEntriesConfigured)+"개");set("inventoryReady",fmt(inventory.inventoryReadyCandidateCount)+"개");set("inventoryUnknown",fmt(ic.UNKNOWN)+" / "+fmt(ic.INSUFFICIENT)+" / "+fmt(ic.STALE));set("inventoryNote","수동 입력 잔고 기준의 참고 점검입니다. 충분 판정도 실제 거래 승인이나 실행 가능 판정이 아닙니다.");
  const age=Date.now()-date.getTime();const stale=!isFinite(age)||age>12*60*1000;
  set("refreshState",stale?"원본 스캔 오래됨":"저장된 스냅샷 수신");document.getElementById("refreshState").className="pill"+(stale?" error":"");
 }
-async function refresh(){set("refreshState","새로고침 중");try{const [d,c,p,t,i]=await Promise.all([get("cex_depth_verification.json"),get("cex_cross_scan.json"),get("persistent_opportunities.json"),get("transfer_status_summary.json"),get("inventory_readiness_summary.json")]);render(d,c,p,t,i)}catch(e){set("headline","데이터 연결 확인 필요");set("summary",e.message);set("refreshState","불러오기 실패");document.getElementById("opportunities").textContent="잠시 후 다시 새로고침해 주세요."}}
+async function refresh(){set("refreshState","새로고침 중");try{const [d,c,p,t,i,r]=await Promise.all([get("cex_depth_verification.json"),get("cex_cross_scan.json"),get("persistent_opportunities.json"),get("transfer_status_summary.json"),get("inventory_readiness_summary.json"),get("transfer_route_readiness.json")]);render(d,c,p,t,i,r)}catch(e){set("headline","데이터 연결 확인 필요");set("summary",e.message);set("refreshState","불러오기 실패");document.getElementById("opportunities").textContent="잠시 후 다시 새로고침해 주세요."}}
 document.getElementById("refreshBtn").addEventListener("click",refresh);refresh();setInterval(refresh,60000);
 </script></body></html>
