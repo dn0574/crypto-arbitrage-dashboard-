@@ -1,8 +1,8 @@
 {
-  "observedAtUtc": "2026-12-31T12:01:35.926067+00:00",
+  "observedAtUtc": "2026-12-31T19:47:45.868490+00:00",
   "comparisonCount": 1279,
   "crossQuoteComparisonCount": 467,
-  "crossQuotePositiveCandidateCount": 423,
+  "crossQuotePositiveCandidateCount": 415,
   "crossQuoteFxRateKrwPerUsd": 1333.88472,
   "crossQuoteComparisons": [
     {
@@ -13,8 +13,8 @@
         "sellVenue": "OKX",
         "buyQuoteCurrency": "KRW",
         "sellQuoteCurrency": "USDT",
-        "estimatedNetSpreadPctBeforeTransferCosts": 4782800.110032648,
-        "minDisplayedTopLevelNotionalUsd": 33.45665155134245,
+        "estimatedNetSpreadPctBeforeTransferCosts": 4803732.300471794,
+        "minDisplayedTopLevelNotionalUsd": 25.862948649415518,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
       }
@@ -23,12 +23,12 @@
       "symbol": "UOS/KRW↔USDT",
       "identityStatus": "verified_cross_exchange_contract_match",
       "bestDirection": {
-        "buyVenue": "Gate.io",
+        "buyVenue": "KuCoin",
         "sellVenue": "Bithumb",
         "buyQuoteCurrency": "USDT",
         "sellQuoteCurrency": "KRW",
-        "estimatedNetSpreadPctBeforeTransferCosts": 323.7391648767586,
-        "minDisplayedTopLevelNotionalUsd": 0.0,
+        "estimatedNetSpreadPctBeforeTransferCosts": 309.59972433014525,
+        "minDisplayedTopLevelNotionalUsd": 3.23379,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
       }
@@ -41,22 +41,8 @@
         "sellVenue": "KuCoin",
         "buyQuoteCurrency": "KRW",
         "sellQuoteCurrency": "USDT",
-        "estimatedNetSpreadPctBeforeTransferCosts": 254.37969017925752,
-        "minDisplayedTopLevelNotionalUsd": 14.978436,
-        "identityVerifiedRoute": false,
-        "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
-      }
-    },
-    {
-      "symbol": "PUMPBTC/KRW↔USDT",
-      "identityStatus": "unverified",
-      "bestDirection": {
-        "buyVenue": "Gate.io",
-        "sellVenue": "Bithumb",
-        "buyQuoteCurrency": "USDT",
-        "sellQuoteCurrency": "KRW",
-        "estimatedNetSpreadPctBeforeTransferCosts": 208.2017932029786,
-        "minDisplayedTopLevelNotionalUsd": 0.0,
+        "estimatedNetSpreadPctBeforeTransferCosts": 257.223345428823,
+        "minDisplayedTopLevelNotionalUsd": 7.632568625570581,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
       }
@@ -69,7 +55,21 @@
         "sellVenue": "Bithumb",
         "buyQuoteCurrency": "USDT",
         "sellQuoteCurrency": "KRW",
-        "estimatedNetSpreadPctBeforeTransferCosts": 188.03442733270353,
+        "estimatedNetSpreadPctBeforeTransferCosts": 185.37302786777806,
+        "minDisplayedTopLevelNotionalUsd": 0.0,
+        "identityVerifiedRoute": false,
+        "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
+      }
+    },
+    {
+      "symbol": "PUMPBTC/KRW↔USDT",
+      "identityStatus": "unverified",
+      "bestDirection": {
+        "buyVenue": "Gate.io",
+        "sellVenue": "Bithumb",
+        "buyQuoteCurrency": "USDT",
+        "sellQuoteCurrency": "KRW",
+        "estimatedNetSpreadPctBeforeTransferCosts": 142.87812063771912,
         "minDisplayedTopLevelNotionalUsd": 0.0,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
@@ -80,25 +80,25 @@
       "identityStatus": "verified_cross_exchange_contract_match",
       "bestDirection": {
         "buyVenue": "KuCoin",
-        "sellVenue": "Upbit",
+        "sellVenue": "Bithumb",
         "buyQuoteCurrency": "USDC",
         "sellQuoteCurrency": "KRW",
-        "estimatedNetSpreadPctBeforeTransferCosts": 167.69391172414208,
-        "minDisplayedTopLevelNotionalUsd": 0.22172,
+        "estimatedNetSpreadPctBeforeTransferCosts": 134.8871819082285,
+        "minDisplayedTopLevelNotionalUsd": 53.446145978042246,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
       }
     },
     {
-      "symbol": "ELF/KRW↔USDT",
+      "symbol": "HPP/KRW↔USDT",
       "identityStatus": "official_name_match_requires_contract",
       "bestDirection": {
-        "buyVenue": "Upbit",
-        "sellVenue": "Gate.io",
-        "buyQuoteCurrency": "KRW",
-        "sellQuoteCurrency": "USDT",
-        "estimatedNetSpreadPctBeforeTransferCosts": 62.6784996147008,
-        "minDisplayedTopLevelNotionalUsd": 0.0,
+        "buyVenue": "KuCoin",
+        "sellVenue": "Bithumb",
+        "buyQuoteCurrency": "USDT",
+        "sellQuoteCurrency": "KRW",
+        "estimatedNetSpreadPctBeforeTransferCosts": 87.03883123700041,
+        "minDisplayedTopLevelNotionalUsd": 27.41891035935999,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
       }
@@ -111,36 +111,22 @@
         "sellVenue": "Bithumb",
         "buyQuoteCurrency": "USDT",
         "sellQuoteCurrency": "KRW",
-        "estimatedNetSpreadPctBeforeTransferCosts": 62.632815915424246,
+        "estimatedNetSpreadPctBeforeTransferCosts": 78.90954157881833,
         "minDisplayedTopLevelNotionalUsd": 0.0,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
       }
     },
     {
-      "symbol": "MINA/KRW↔USDT",
+      "symbol": "ELF/KRW↔USDT",
       "identityStatus": "official_name_match_requires_contract",
       "bestDirection": {
-        "buyVenue": "KuCoin",
-        "sellVenue": "Bithumb",
-        "buyQuoteCurrency": "USDT",
-        "sellQuoteCurrency": "KRW",
-        "estimatedNetSpreadPctBeforeTransferCosts": 53.208640601402045,
-        "minDisplayedTopLevelNotionalUsd": 31.3446,
-        "identityVerifiedRoute": false,
-        "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
-      }
-    },
-    {
-      "symbol": "KAT/KRW↔USDT",
-      "identityStatus": "official_name_match_requires_contract",
-      "bestDirection": {
-        "buyVenue": "Bithumb",
-        "sellVenue": "KuCoin",
+        "buyVenue": "Upbit",
+        "sellVenue": "Gate.io",
         "buyQuoteCurrency": "KRW",
         "sellQuoteCurrency": "USDT",
-        "estimatedNetSpreadPctBeforeTransferCosts": 44.669038844992784,
-        "minDisplayedTopLevelNotionalUsd": 13.63986,
+        "estimatedNetSpreadPctBeforeTransferCosts": 63.86810473071325,
+        "minDisplayedTopLevelNotionalUsd": 0.0,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
       }
@@ -153,8 +139,8 @@
         "sellVenue": "Bithumb",
         "buyQuoteCurrency": "USDT",
         "sellQuoteCurrency": "KRW",
-        "estimatedNetSpreadPctBeforeTransferCosts": 44.60963126405868,
-        "minDisplayedTopLevelNotionalUsd": 11.234100901913022,
+        "estimatedNetSpreadPctBeforeTransferCosts": 47.68903301366563,
+        "minDisplayedTopLevelNotionalUsd": 27.171345,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
       }
@@ -167,8 +153,22 @@
         "sellVenue": "Upbit",
         "buyQuoteCurrency": "USDT",
         "sellQuoteCurrency": "KRW",
-        "estimatedNetSpreadPctBeforeTransferCosts": 43.37697504767788,
-        "minDisplayedTopLevelNotionalUsd": 27.8433792,
+        "estimatedNetSpreadPctBeforeTransferCosts": 45.29538754017115,
+        "minDisplayedTopLevelNotionalUsd": 6.134849699999999,
+        "identityVerifiedRoute": false,
+        "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
+      }
+    },
+    {
+      "symbol": "INIT/KRW↔USDT",
+      "identityStatus": "official_name_match_requires_contract",
+      "bestDirection": {
+        "buyVenue": "Bithumb",
+        "sellVenue": "Binance",
+        "buyQuoteCurrency": "KRW",
+        "sellQuoteCurrency": "USDT",
+        "estimatedNetSpreadPctBeforeTransferCosts": 33.42425797092834,
+        "minDisplayedTopLevelNotionalUsd": 12.984803999999999,
         "identityVerifiedRoute": false,
         "classification": "CROSS_QUOTE_TOP_OF_BOOK_RESEARCH_ONLY_NOT_VWAP_VERIFIED"
       }
@@ -177,7 +177,7 @@
   "marketCountByVenue": {
     "Binance": 796,
     "Gate.io": 2010,
-    "OKX": 815,
+    "OKX": 813,
     "KuCoin": 875,
     "Bithumb": 492,
     "Upbit": 310,
