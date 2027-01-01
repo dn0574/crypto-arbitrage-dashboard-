@@ -1,15 +1,15 @@
 {
-  "observedAtUtc": "2027-01-01T01:18:45.157146+00:00",
+  "observedAtUtc": "2027-01-01T08:49:23.244702+00:00",
   "checkedThisRun": 30,
   "totalVerifiedAssetsToCheck": 577,
   "storedRecordCount": 586,
   "errorCount": 0,
   "venues": {
     "Gate.io": {
-      "depositEnabled": 563,
-      "depositDisabled": 22,
-      "withdrawEnabled": 564,
-      "withdrawDisabled": 21,
+      "depositEnabled": 564,
+      "depositDisabled": 21,
+      "withdrawEnabled": 566,
+      "withdrawDisabled": 19,
       "contractMatches": 585
     },
     "KuCoin": {
