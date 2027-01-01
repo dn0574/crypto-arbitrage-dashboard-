@@ -1,13 +1,13 @@
 {
-  "observedAtUtc": "2027-01-01T01:20:08.441547+00:00",
+  "observedAtUtc": "2027-01-01T08:50:33.815222+00:00",
   "mode": "MANUAL_BALANCE_CONFIG_ONLY_NO_ACCOUNT_CONNECTION",
   "balanceEntriesConfigured": 0,
-  "candidateCount": 20,
+  "candidateCount": 19,
   "inventoryReadyCandidateCount": 0,
   "counts": {
     "SUFFICIENT_BOTH_SIDES": 0,
     "INSUFFICIENT": 0,
-    "UNKNOWN": 20,
+    "UNKNOWN": 19,
     "STALE": 0,
     "BLOCKED_IDENTITY": 0
   },
