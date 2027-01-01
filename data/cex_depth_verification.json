@@ -1,7 +1,7 @@
 {
-  "observedAtUtc": "2026-12-31T19:47:49.833822+00:00",
+  "observedAtUtc": "2027-01-01T01:15:06.157071+00:00",
   "candidateCount": 20,
-  "eligibleCandidatePoolCount": 788,
+  "eligibleCandidatePoolCount": 766,
   "verifiedCount": 20,
   "tradeEligibleCandidateCount": 0,
   "feeModel": "PER_VENUE_AND_QUOTE_REFERENCE_TAKER_FEES",
@@ -51,145 +51,169 @@
   },
   "results": [
     {
-      "symbol": "ETHFI/USDT",
+      "symbol": "KOR/USDT",
+      "identityVerified": true,
+      "bestVwapDirection": {
+        "buyVenue": "KuCoin",
+        "sellVenue": "Gate.io",
+        "estimatedNetSpreadPctBeforeTransferCosts": 381.63915426698907,
+        "estimatedPnlBeforeTransferCostsUsd": 1126.969376765506,
+        "buyTakerFeePctAssumption": 0.1,
+        "sellTakerFeePctAssumption": 0.1
+      }
+    },
+    {
+      "symbol": "DIN/USDT",
+      "identityVerified": true,
+      "bestVwapDirection": {
+        "buyVenue": "KuCoin",
+        "sellVenue": "Gate.io",
+        "estimatedNetSpreadPctBeforeTransferCosts": 122.41900994383874,
+        "estimatedPnlBeforeTransferCostsUsd": 321.6035370179433,
+        "buyTakerFeePctAssumption": 0.1,
+        "sellTakerFeePctAssumption": 0.1
+      }
+    },
+    {
+      "symbol": "ANTFUN/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "Gate.io",
         "sellVenue": "KuCoin",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.36895796310393303,
-        "estimatedPnlBeforeTransferCostsUsd": -0.9225288996654228,
+        "estimatedNetSpreadPctBeforeTransferCosts": 107.28036794229499,
+        "estimatedPnlBeforeTransferCostsUsd": 269.8564307516257,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "PONS/USDT",
+      "symbol": "PUMP/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.5060988220421891,
-        "estimatedPnlBeforeTransferCostsUsd": -1.269246013819611,
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.007401026404052491,
+        "estimatedPnlBeforeTransferCostsUsd": -0.01850254750755198,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "HMSTR/USDT",
-      "identityVerified": true,
-      "bestVwapDirection": {
-        "buyVenue": "KuCoin",
-        "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.5792938772884781,
-        "estimatedPnlBeforeTransferCostsUsd": -1.4482332449865112,
-        "buyTakerFeePctAssumption": 0.1,
-        "sellTakerFeePctAssumption": 0.1
-      }
-    },
-    {
-      "symbol": "PEOPLE/USDT",
+      "symbol": "ARB/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "Gate.io",
         "sellVenue": "KuCoin",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.6030466581707694,
-        "estimatedPnlBeforeTransferCostsUsd": -1.5076151378102907,
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.23103193433102742,
+        "estimatedPnlBeforeTransferCostsUsd": -0.5776992535396346,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "MANA/USDT",
+      "symbol": "UNION/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "Gate.io",
         "sellVenue": "KuCoin",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.6670025378903932,
-        "estimatedPnlBeforeTransferCostsUsd": -1.668344299664824,
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.2795802486988297,
+        "estimatedPnlBeforeTransferCostsUsd": -0.7284186432029855,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "FF/USDT",
+      "symbol": "TRUST/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.7141495431544298,
-        "estimatedPnlBeforeTransferCostsUsd": -1.7937462911758075,
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.3058454765447305,
+        "estimatedPnlBeforeTransferCostsUsd": -0.7647168343688122,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "YGG/USDT",
+      "symbol": "CFG/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.7320438199571289,
-        "estimatedPnlBeforeTransferCostsUsd": -1.8301077197832853,
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.320859000524254,
+        "estimatedPnlBeforeTransferCostsUsd": -0.8033926561319333,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "CVX/USDT",
+      "symbol": "FLOKI/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.7785732553633018,
-        "estimatedPnlBeforeTransferCostsUsd": -1.9466518716371581,
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.39064176398982964,
+        "estimatedPnlBeforeTransferCostsUsd": -0.9776140697178732,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "NOM/USDT",
+      "symbol": "BONK/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.8095743813460232,
-        "estimatedPnlBeforeTransferCostsUsd": -2.0248872753224987,
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.40517968640055857,
+        "estimatedPnlBeforeTransferCostsUsd": -1.0151168152806065,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "ROAM/USDT",
+      "symbol": "AERO/USDT",
+      "identityVerified": true,
+      "bestVwapDirection": {
+        "buyVenue": "KuCoin",
+        "sellVenue": "Gate.io",
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.5159102044486996,
+        "estimatedPnlBeforeTransferCostsUsd": -1.2945297585095261,
+        "buyTakerFeePctAssumption": 0.1,
+        "sellTakerFeePctAssumption": 0.1
+      }
+    },
+    {
+      "symbol": "PROVE/USDT",
+      "identityVerified": true,
+      "bestVwapDirection": {
+        "buyVenue": "KuCoin",
+        "sellVenue": "Gate.io",
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.6560299506318867,
+        "estimatedPnlBeforeTransferCostsUsd": -1.6400732365048327,
+        "buyTakerFeePctAssumption": 0.1,
+        "sellTakerFeePctAssumption": 0.1
+      }
+    },
+    {
+      "symbol": "PIN/USDT",
+      "identityVerified": true,
+      "bestVwapDirection": {
+        "buyVenue": "KuCoin",
+        "sellVenue": "Gate.io",
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.764139801636321,
+        "estimatedPnlBeforeTransferCostsUsd": -1.9117543088659659,
+        "buyTakerFeePctAssumption": 0.1,
+        "sellTakerFeePctAssumption": 0.1
+      }
+    },
+    {
+      "symbol": "EIGEN/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "Gate.io",
         "sellVenue": "KuCoin",
-        "estimatedNetSpreadPctBeforeTransferCosts": -0.9197117050542714,
-        "estimatedPnlBeforeTransferCostsUsd": -2.3047953613977086,
-        "buyTakerFeePctAssumption": 0.1,
-        "sellTakerFeePctAssumption": 0.1
-      }
-    },
-    {
-      "symbol": "BABYDOGE/USDT",
-      "identityVerified": true,
-      "bestVwapDirection": {
-        "buyVenue": "KuCoin",
-        "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -1.0830032670199552,
-        "estimatedPnlBeforeTransferCostsUsd": -2.7232859853949662,
-        "buyTakerFeePctAssumption": 0.1,
-        "sellTakerFeePctAssumption": 0.1
-      }
-    },
-    {
-      "symbol": "CARDS/USDT",
-      "identityVerified": true,
-      "bestVwapDirection": {
-        "buyVenue": "KuCoin",
-        "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -1.153373443598782,
-        "estimatedPnlBeforeTransferCostsUsd": -2.8955142513973726,
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.8593011664457362,
+        "estimatedPnlBeforeTransferCostsUsd": -2.1505948204497543,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
@@ -200,92 +224,68 @@
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -1.67994859240308,
-        "estimatedPnlBeforeTransferCostsUsd": -4.231137848518358,
+        "estimatedNetSpreadPctBeforeTransferCosts": -0.9647587760893472,
+        "estimatedPnlBeforeTransferCostsUsd": -2.425375558649961,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "TLM/USDT",
+      "symbol": "GMT/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -1.8600731981221919,
-        "estimatedPnlBeforeTransferCostsUsd": -4.70436405985086,
+        "estimatedNetSpreadPctBeforeTransferCosts": -1.0708467754963258,
+        "estimatedPnlBeforeTransferCostsUsd": -2.6893494950186323,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "LPT/USDT",
+      "symbol": "CARV/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -2.012175594589327,
-        "estimatedPnlBeforeTransferCostsUsd": -5.079299139278362,
+        "estimatedNetSpreadPctBeforeTransferCosts": -1.1410095516929286,
+        "estimatedPnlBeforeTransferCostsUsd": -2.866802020034413,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "STBL/USDT",
+      "symbol": "BABYDOGE/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -2.6053242897117523,
-        "estimatedPnlBeforeTransferCostsUsd": -6.624839669586464,
+        "estimatedNetSpreadPctBeforeTransferCosts": -1.1987913699874397,
+        "estimatedPnlBeforeTransferCostsUsd": -3.017981379442176,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "MAJOR/USDT",
-      "identityVerified": true,
-      "bestVwapDirection": {
-        "buyVenue": "Gate.io",
-        "sellVenue": "KuCoin",
-        "estimatedNetSpreadPctBeforeTransferCosts": -4.708764692138323,
-        "estimatedPnlBeforeTransferCostsUsd": -12.2151257251179,
-        "buyTakerFeePctAssumption": 0.1,
-        "sellTakerFeePctAssumption": 0.1
-      }
-    },
-    {
-      "symbol": "MYRO/USDT",
+      "symbol": "KYO/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -6.8762560805479485,
-        "estimatedPnlBeforeTransferCostsUsd": -17.757672641353878,
+        "estimatedNetSpreadPctBeforeTransferCosts": -2.689501586770937,
+        "estimatedPnlBeforeTransferCostsUsd": -15.792337883511891,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
     },
     {
-      "symbol": "BIGTIME/USDT",
+      "symbol": "BABYSHARK/USDT",
       "identityVerified": true,
       "bestVwapDirection": {
         "buyVenue": "KuCoin",
         "sellVenue": "Gate.io",
-        "estimatedNetSpreadPctBeforeTransferCosts": -17.121600654004077,
-        "estimatedPnlBeforeTransferCostsUsd": -51.09767563429395,
-        "buyTakerFeePctAssumption": 0.1,
-        "sellTakerFeePctAssumption": 0.1
-      }
-    },
-    {
-      "symbol": "CHR/USDT",
-      "identityVerified": true,
-      "bestVwapDirection": {
-        "buyVenue": "Gate.io",
-        "sellVenue": "KuCoin",
-        "estimatedNetSpreadPctBeforeTransferCosts": -27.299330567029845,
-        "estimatedPnlBeforeTransferCostsUsd": -68.30306231447904,
+        "estimatedNetSpreadPctBeforeTransferCosts": -22.879142307882063,
+        "estimatedPnlBeforeTransferCostsUsd": -81.92446429415781,
         "buyTakerFeePctAssumption": 0.1,
         "sellTakerFeePctAssumption": 0.1
       }
