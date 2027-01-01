@@ -1,15 +1,15 @@
 {
-  "observedAtUtc": "2027-01-01T01:20:04.285540+00:00",
+  "observedAtUtc": "2027-01-01T08:50:27.304899+00:00",
   "comparisonCount": 1278,
   "crossQuoteComparisonCount": 467,
   "crossQuotePositiveCandidateCount": 0,
-  "crossQuoteRawPositiveResearchCount": 437,
+  "crossQuoteRawPositiveResearchCount": 428,
   "crossQuoteIdentityAndDepthVerifiedCount": 0,
   "crossQuoteFxRateKrwPerUsd": 1329.66746,
   "crossQuoteComparisons": [],
   "marketCountByVenue": {
     "Binance": 796,
-    "Gate.io": 2010,
+    "Gate.io": 2009,
     "OKX": 813,
     "KuCoin": 874,
     "Bithumb": 492,
