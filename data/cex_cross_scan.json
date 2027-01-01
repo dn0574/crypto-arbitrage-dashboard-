@@ -1,9 +1,9 @@
 {
-  "observedAtUtc": "2027-01-01T01:17:31.936357+00:00",
-  "comparisonCount": 1279,
+  "observedAtUtc": "2027-01-01T01:20:04.285540+00:00",
+  "comparisonCount": 1278,
   "crossQuoteComparisonCount": 467,
   "crossQuotePositiveCandidateCount": 0,
-  "crossQuoteRawPositiveResearchCount": 440,
+  "crossQuoteRawPositiveResearchCount": 437,
   "crossQuoteIdentityAndDepthVerifiedCount": 0,
   "crossQuoteFxRateKrwPerUsd": 1329.66746,
   "crossQuoteComparisons": [],
@@ -11,7 +11,7 @@
     "Binance": 796,
     "Gate.io": 2010,
     "OKX": 813,
-    "KuCoin": 875,
+    "KuCoin": 874,
     "Bithumb": 492,
     "Upbit": 310,
     "Coinone": 333
