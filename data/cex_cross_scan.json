@@ -1,76 +1,17 @@
 {
-  "observedAtUtc": "2027-01-01T01:14:59.822291+00:00",
-  "comparisonCount": 1278,
+  "observedAtUtc": "2027-01-01T01:17:31.936357+00:00",
+  "comparisonCount": 1279,
   "crossQuoteComparisonCount": 467,
   "crossQuotePositiveCandidateCount": 0,
+  "crossQuoteRawPositiveResearchCount": 440,
+  "crossQuoteIdentityAndDepthVerifiedCount": 0,
   "crossQuoteFxRateKrwPerUsd": 1329.66746,
-  "crossQuoteComparisons": [
-    {
-      "symbol": "BTC/KRW↔USDT",
-      "identityStatus": "verified_cross_exchange_contract_match",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "ETH/KRW↔USDT",
-      "identityStatus": "verified_cross_exchange_contract_match",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "BNB/KRW↔USDT",
-      "identityStatus": "official_name_match_requires_contract",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "NEO/KRW↔USDT",
-      "identityStatus": "official_name_match_requires_contract",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "QTUM/KRW↔USDT",
-      "identityStatus": "official_name_match_requires_contract",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "ADA/KRW↔USDT",
-      "identityStatus": "official_name_conflict_requires_review",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "XRP/KRW↔USDT",
-      "identityStatus": "official_name_match_requires_contract",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "IOTA/KRW↔USDT",
-      "identityStatus": "official_name_match_requires_contract",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "XLM/KRW↔USDT",
-      "identityStatus": "official_name_conflict_requires_review",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "ONT/KRW↔USDT",
-      "identityStatus": "official_name_match_requires_contract",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "TRX/KRW↔USDT",
-      "identityStatus": "official_name_match_requires_contract",
-      "bestDirection": {}
-    },
-    {
-      "symbol": "ETC/KRW↔USDT",
-      "identityStatus": "official_name_match_requires_contract",
-      "bestDirection": {}
-    }
-  ],
+  "crossQuoteComparisons": [],
   "marketCountByVenue": {
     "Binance": 796,
     "Gate.io": 2010,
     "OKX": 813,
-    "KuCoin": 874,
+    "KuCoin": 875,
     "Bithumb": 492,
     "Upbit": 310,
     "Coinone": 333
