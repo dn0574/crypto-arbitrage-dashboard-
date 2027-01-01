@@ -42,10 +42,10 @@ section{margin-top:22px}h3{font-size:15px;margin:0 0 10px}
 <section><h3>지금 확인된 기회</h3><div id="opportunities" class="card empty">데이터를 불러오는 중입니다.</div></section>
 <section><h3>KRW ↔ USDT/USDC 교차통화 조사</h3><div class="card">
 <div class="meta"><span>비교한 교차통화 자산</span><strong id="crossQuoteCount">-</strong></div>
-<div class="meta"><span>수수료 가정 후 양수 후보</span><strong id="crossQuotePositive">-</strong></div>
+<div class="meta"><span>동일성·호가 잔량 검증 후 양수 후보</span><strong id="crossQuotePositive">-</strong></div>
 <div class="meta"><span>적용 환율</span><strong id="crossQuoteFx">-</strong></div>
 <div id="crossQuoteRows" class="empty">교차통화 비교 결과를 불러오는 중입니다.</div>
-<p class="empty">주의: 1단계 호가 비교만 수행합니다. 다단계 호가(VWAP), 전송비, 잔고 및 계정별 입출금 조건은 아직 검증하지 않으므로 실제 수익 기회나 거래 승인으로 볼 수 없습니다.</p>
+<p class="empty">주의: 이 목록은 컨트랙트·네트워크 동일성과 최소 표시 잔량을 통과한 조사 후보만 보여줍니다. 여전히 최우선 호가 단계이며 다단계 호가(VWAP), 실제 USDT/KRW 환전 체결가, 전송비, 잔고 및 계정별 입출금 조건은 검증하지 않았으므로 실제 수익 기회나 거래 승인으로 볼 수 없습니다.</p>
 </div></section>
 <section><h3>거래소 시세 조회</h3><div id="venues" class="venues"></div></section>
 <section><h3>마지막 업데이트</h3><div class="card">
@@ -85,7 +85,7 @@ function render(depth,cross,persistent,transfer,inventory,routes){
  const crossRows=(cross.crossQuoteComparisons||[]).filter(x=>x.bestDirection).slice(0,6);
  set("crossQuoteCount",fmt(cross.crossQuoteComparisonCount)+"개");set("crossQuotePositive",fmt(cross.crossQuotePositiveCandidateCount)+"개");set("crossQuoteFx",cross.crossQuoteFxRateKrwPerUsd?"1 USD = "+fmt(cross.crossQuoteFxRateKrwPerUsd,2)+" KRW":"환율 미확인");
  const crossBox=document.getElementById("crossQuoteRows");crossBox.replaceChildren();
- if(!crossRows.length){crossBox.textContent="현재 비교 가능한 KRW와 USDT/USDC 공통 자산이 없거나 환율 조회에 실패했습니다."}
+ if(!crossRows.length){crossBox.textContent="컨트랙트·네트워크 동일성과 최소 호가 잔량을 함께 통과한 후보가 없습니다. 단순 티커 일치로 계산된 큰 차익률은 표시하지 않습니다."}
  else{crossRows.forEach(x=>{const d=x.bestDirection,row=document.createElement("div");row.className="meta";const left=document.createElement("span"),right=document.createElement("strong");left.textContent=x.symbol+" · "+d.buyVenue+"("+d.buyQuoteCurrency+") → "+d.sellVenue+"("+d.sellQuoteCurrency+")";right.textContent=(Number(d.estimatedNetSpreadPctBeforeTransferCosts)>=0?"+":"")+fmt(d.estimatedNetSpreadPctBeforeTransferCosts,3)+"%";row.append(left,right);crossBox.append(row)})}
   const vc=cross.marketCountByVenue||{};document.getElementById("venues").innerHTML=names.map(n=>'<div class="venue"><strong>'+n+'</strong><span>'+(vc[n]!==undefined?fmt(vc[n])+"개 마켓":"조회 정보 없음")+'</span></div>').join("");
  const date=new Date(depth.observedAtUtc);set("scanTime",isNaN(date)?"정보 없음":date.toLocaleString("ko-KR",{timeZone:"Asia/Seoul"}));
