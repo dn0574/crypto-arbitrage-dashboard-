@@ -1,9 +1,9 @@
 {
-  "observedAtUtc": "2027-01-02T01:11:51.525527+00:00",
+  "observedAtUtc": "2027-01-02T03:11:52.124056+00:00",
   "checkedThisRun": 30,
   "totalVerifiedAssetsToCheck": 578,
   "storedRecordCount": 586,
-  "errorCount": 0,
+  "errorCount": 1,
   "venues": {
     "Gate.io": {
       "depositEnabled": 564,
