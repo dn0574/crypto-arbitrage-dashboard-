@@ -45,7 +45,10 @@ section{margin-top:22px}h3{font-size:15px;margin:0 0 10px}
 <div class="meta"><span>동일성·호가 잔량 검증 후 양수 후보</span><strong id="crossQuotePositive">-</strong></div>
 <div class="meta"><span>적용 환율</span><strong id="crossQuoteFx">-</strong></div>
 <div id="crossQuoteRows" class="empty">교차통화 비교 결과를 불러오는 중입니다.</div>
-<p class="empty">주의: 이 목록은 컨트랙트·네트워크 동일성과 최소 표시 잔량을 통과한 조사 후보만 보여줍니다. 여전히 최우선 호가 단계이며 다단계 호가(VWAP), 실제 USDT/KRW 환전 체결가, 전송비, 잔고 및 계정별 입출금 조건은 검증하지 않았으므로 실제 수익 기회나 거래 승인으로 볼 수 없습니다.</p>
+<div class="meta"><span>검증 전 참고 조사 후보(계정 거래소·최소 호가 잔량 조건)</span><strong id="crossQuoteResearchCount">-</strong></div>
+<div id="crossQuoteResearchRows" class="empty">검증 대기 후보를 불러오는 중입니다.</div>
+<p class="empty">주의: 위 검증 전 참고 후보는 티커·호가만으로 추린 수동 확인용 목록입니다. 자산 동일성이 확인되지 않아 실제 차익 기회가 아닐 수 있으며, 거래하지 마세요. 컨트랙트·네트워크 동일성, 다단계 호가(VWAP), 실제 USDT/KRW 환전 체결가, 전송비, 잔고 및 계정별 입출금 조건이 모두 확인되기 전까지 거래 승인 후보가 아닙니다.</p>
+<p class="empty">검증 완료 후보만 위의 양수 후보 수치에 포함합니다. 검증 전 참고 후보는 별도 목록으로만 표시합니다.</p>
 </div></section>
 <section><h3>거래소 시세 조회</h3><div id="venues" class="venues"></div></section>
 <section><h3>마지막 업데이트</h3><div class="card">
@@ -87,6 +90,11 @@ function render(depth,cross,persistent,transfer,inventory,routes){
  const crossBox=document.getElementById("crossQuoteRows");crossBox.replaceChildren();
  if(!crossRows.length){crossBox.textContent="컨트랙트·네트워크 동일성과 최소 호가 잔량을 함께 통과한 후보가 없습니다. 단순 티커 일치로 계산된 큰 차익률은 표시하지 않습니다."}
  else{crossRows.forEach(x=>{const d=x.bestDirection,row=document.createElement("div");row.className="meta";const left=document.createElement("span"),right=document.createElement("strong");left.textContent=x.symbol+" · "+d.buyVenue+"("+d.buyQuoteCurrency+") → "+d.sellVenue+"("+d.sellQuoteCurrency+")";right.textContent=(Number(d.estimatedNetSpreadPctBeforeTransferCosts)>=0?"+":"")+fmt(d.estimatedNetSpreadPctBeforeTransferCosts,3)+"%";row.append(left,right);crossBox.append(row)})}
+ const researchRows=(cross.crossQuoteResearchCandidates||[]).slice(0,10);
+ set("crossQuoteResearchCount",fmt(cross.crossQuoteAccountDepthPositiveResearchCount||0)+"개");
+ const researchBox=document.getElementById("crossQuoteResearchRows");researchBox.replaceChildren();
+ if(!researchRows.length){researchBox.textContent="현재 표시 잔량과 계정 거래소 조건을 통과한 검증 대기 후보가 없습니다."}
+ else{researchRows.forEach(x=>{const row=document.createElement("div");row.className="meta";const left=document.createElement("span"),right=document.createElement("strong");left.textContent=x.symbol+" · "+x.buyVenue+"("+x.buyQuoteCurrency+") → "+x.sellVenue+"("+x.sellQuoteCurrency+")";right.textContent="+"+fmt(x.estimatedNetSpreadPctBeforeTransferCosts,3)+"% · 잔량 $"+fmt(x.minDisplayedTopLevelNotionalUsd,0);row.append(left,right);researchBox.append(row)})}
   const vc=cross.marketCountByVenue||{};document.getElementById("venues").innerHTML=names.map(n=>'<div class="venue"><strong>'+n+'</strong><span>'+(vc[n]!==undefined?fmt(vc[n])+"개 마켓":"조회 정보 없음")+'</span></div>').join("");
  const date=new Date(depth.observedAtUtc);set("scanTime",isNaN(date)?"정보 없음":date.toLocaleString("ko-KR",{timeZone:"Asia/Seoul"}));
  set("fee",depth.feeModel==="PER_VENUE_AND_QUOTE_REFERENCE_TAKER_FEES"?"거래소·통화별 참고 Taker 요율":"정보 없음");set("candidate",fmt(depth.candidateCount)+"개 중 "+fmt(depth.verifiedCount)+"개 확인");set("eligible",fmt(tradeable)+"개");
